@@ -1,0 +1,23 @@
+[Unit]
+Description=Get Me a Human private Contabo pilot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=phonepilot
+Group=phonepilot
+WorkingDirectory=/opt/get-me-a-human
+EnvironmentFile=/etc/get-me-a-human.env
+Environment=APP_DB=/var/lib/get-me-a-human/results.sqlite3
+ExecStart=/opt/get-me-a-human/.venv/bin/python /opt/get-me-a-human/app.py
+StateDirectory=get-me-a-human
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+LimitCORE=0
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

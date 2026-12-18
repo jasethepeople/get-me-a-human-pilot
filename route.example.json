@@ -1,0 +1,10 @@
+{
+  "company": "REPLACE with the business name",
+  "department": "Customer support",
+  "number": "+18005550100",
+  "source": "https://example.invalid/replace-with-official-company-contact-page",
+  "checked": "2000-01-01",
+  "steps": [
+    {"phrase":"for customer support press two", "digits":"2"}
+  ]
+}

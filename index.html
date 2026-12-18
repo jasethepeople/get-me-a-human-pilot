@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Me a Human</title>
+<link href="/ui.css" rel="stylesheet">
+<script defer src="/ui.js"></script>
+</head>
+<body>
+<main>
+  <header><p class="brand">GET ME A HUMAN <span id="mode">PILOT</span></p><h1>Get off hold.<br>Get on with your day.</h1>
+  <p>We work the phone tree. You join when someone answers or when a step needs you.</p></header>
+  <section id="login" hidden>
+    <h2>Operator access</h2>
+    <label>Access token <input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+    <button id="unlock">Unlock</button>
+  </section>
+  <p id="error" role="alert" hidden></p>
+  <section id="panel" hidden>
+    <h2 id="company"></h2>
+    <p id="hint"></p>
+    <div class="row">
+      <label id="scenarioLabel">Demo scenario
+        <select id="scenario">
+          <option value="human">Menu → hold → likely human</option>
+          <option value="auth">Authentication prompt</option>
+          <option value="timeout">Nobody answers before cap</option>
+          <option value="missed">Callback not accepted</option>
+          <option value="closed">Closed / voicemail</option>
+        </select>
+      </label>
+      <label id="consent" hidden><input type="checkbox" id="approve"> I approve one live call to this business.</label>
+      <button id="start">Start demo</button><button id="cancel" class="secondary" hidden>Stop call</button>
+    </div>
+  </section>
+  <section id="status" hidden aria-labelledby="progressTitle">
+    <h2 id="progressTitle">Call progress <span id="elapsed"></span></h2>
+    <p id="stage" aria-live="polite"></p><p id="reason"></p>
+    <div id="confirm" hidden><p>Did you reach a live representative?</p><button id="yes">Yes</button> <button id="no" class="secondary">No</button></div>
+  </section>
+  <section id="log" hidden>
+    <h2>Call log</h2>
+    <p>Outcomes and timing only. No call recordings, transcripts, or callback numbers are stored in the app log.</p>
+    <p id="empty">No runs yet.</p>
+    <ul id="runs"></ul>
+  </section>
+  <footer>One-company proof of concept. No payments enabled.</footer>
+</main>
+</body>
+</html>

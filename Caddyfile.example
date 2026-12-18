@@ -1,0 +1,4 @@
+phone.example.org {
+    # TLS only; do not enable access logs (the media URL has a per-call capability).
+    reverse_proxy 127.0.0.1:8080
+}
